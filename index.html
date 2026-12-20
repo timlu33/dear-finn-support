@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="dear-finn 使用支援、家庭 VIP 訂閱、社群規範、隱私權政策與刪帳申請。">
-  <title>dear-finn｜使用支援、隱私權政策與刪除帳號</title>
+  <meta name="description" content="dear-finn support, Family VIP, community rules, privacy and account deletion. dear-finn 使用支援、家庭 VIP 訂閱、社群規範、隱私權政策與刪帳申請。">
+  <title>dear-finn support, privacy and account deletion</title>
   <style>
     :root { color-scheme: light dark; --paper:#f4f1ec; --ink:#1f2d33; --link:#23644e; --line:#c9c1b5; }
     @media (prefers-color-scheme: dark) {
@@ -14,77 +14,176 @@
     h1,h2,h3 { text-wrap:balance; line-height:1.35; margin:1.5em 0 .5em; }
     h1 { font-size:2rem; } h3 { font-size:1.125rem; }
     a { color:var(--link); text-underline-offset:.22em; }
-    nav { display:flex; flex-wrap:wrap; gap:0 1.5rem; } nav a { padding:.65rem 0; }
+    nav { display:flex; flex-wrap:wrap; gap:.5rem; margin-inline:-.5rem; }
+    nav a { padding:.65rem .5rem; }
     section { border-top:1px solid var(--line); margin-top:2rem; }
     ul,ol { padding-left:1.5rem; } li { margin:.45rem 0; }
-    a { overflow-wrap:anywhere; }
+    body { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+    a:hover { text-decoration-thickness:.15em; }
+    [aria-current] { font-weight:700; color:var(--ink); }
+    html[data-language="en"] .copy[lang="zh-Hant"],
+    html[data-language="zh-Hant"] .copy[lang="en"] { display:none; }
+    ::selection { background:var(--ink); color:var(--paper); }
     section { scroll-margin-top:1rem; }
     :focus-visible { outline:3px solid var(--link); outline-offset:3px; }
   </style>
 </head>
 <body>
+  <nav id="languages" aria-label="Language / 語言">
+    <a lang="en" hreflang="en" href="?lang=en">English</a>
+    <a lang="zh-Hant" hreflang="zh-Hant" href="?lang=zh-Hant">繁體中文</a>
+  </nav>
+  <script>
+    const requested = new URLSearchParams(location.search).get('lang');
+    const traditional = /^zh-(?:Hant|TW|HK|MO)(?:-|$)/i.test(navigator.language);
+    const language = requested === 'en' || requested === 'zh-Hant'
+      ? requested : traditional ? 'zh-Hant' : 'en';
+    document.documentElement.lang = language;
+    document.documentElement.dataset.language = language;
+    if (language === 'zh-Hant') document.title = 'dear-finn｜使用支援、隱私權政策與刪除帳號';
+    function updateLanguages() {
+      for (const link of document.querySelectorAll('#languages a')) {
+        link.hash = location.hash;
+        if (link.lang === language) link.setAttribute('aria-current', 'true');
+      }
+    }
+    updateLanguages();
+    window.addEventListener('hashchange', updateLanguages);
+  </script>
   <header>
-    <h1>dear-finn 使用支援</h1>
-    <p>更新日期：2026 年 12 月 20 日 · <a href="mailto:lutim102030@gmail.com">lutim102030@gmail.com</a></p>
-    <nav aria-label="頁面目錄"><a href="#help">常見問題</a><a href="#terms">使用條款與社群規範</a><a href="#privacy">隱私權政策</a><a href="#delete">刪除帳號與資料</a><a href="#contact">聯絡我們</a></nav>
+    <div class="copy" lang="en">
+      <h1>dear-finn support</h1>
+      <p>Updated December 20, 2026 · <a href="mailto:lutim102030@gmail.com">lutim102030@gmail.com</a></p>
+      <nav aria-label="On this page"><a href="#help">FAQs</a><a href="#terms">Terms and community rules</a><a href="#privacy">Privacy policy</a><a href="#delete">Delete your account and data</a><a href="#contact">Contact us</a></nav>
+    </div>
+    <div class="copy" lang="zh-Hant">
+      <h1>dear-finn 使用支援</h1>
+      <p>更新日期：2026 年 12 月 20 日 · <a href="mailto:lutim102030@gmail.com">lutim102030@gmail.com</a></p>
+      <nav aria-label="頁面目錄"><a href="#help">常見問題</a><a href="#terms">使用條款與社群規範</a><a href="#privacy">隱私權政策</a><a href="#delete">刪除帳號與資料</a><a href="#contact">聯絡我們</a></nav>
+    </div>
   </header>
   <main>
     <section id="help">
-      <h2>常見問題</h2>
-      <h3>月齡不對，或想繼續記錄餵奶？</h3>
-      <p>在 Android「管理 → 成員、邀請與孩子資料」或 iOS「更多 → 家庭成員與邀請」確認孩子的西曆生日。月齡按已滿的月份計算。成長建議不會替你關閉功能。家庭管理者可以在「功能管理」為個別孩子開啟餵奶或尿布紀錄。</p>
-      <h3>沒有收到接送提醒？</h3>
-      <p>確認孩子的接送功能、學校位置、日期與時段，以及這支手機的位置和通知權限。已開啟自動打卡或接送提示時，即使 App 不在前景，dear-finn 也會在背景使用精確位置來偵測進出。系統可能延遲送達通知；請以照顧者實際確認為準。未授權時，仍可在「托嬰／上學與接送」手動確認。</p>
-      <h3>作息和餐單建議可以取代醫療評估嗎？</h3>
-      <p>不可以。dear-finn 不是醫療器材，不用於診斷、治療、治癒或預防疾病。餵養、過敏或發展方面的疑問，請諮詢兒科醫師或其他合格醫療專業人員。</p>
+      <div class="copy" lang="en">
+        <h2>Frequently asked questions</h2>
+        <h3>Is your child’s age incorrect? Want to keep logging feeds?</h3>
+        <p>Check your child’s Gregorian birth date in the family and invitations screen under Manage on Android or More on iOS. Age in months counts only full months. Growth suggestions never turn features off. Family admins can enable feeding or diaper logs for each child in feature settings.</p>
+        <h3>Missing a drop-off or pickup reminder?</h3>
+        <p>Check that school handoffs are enabled for your child. Verify the school location, dates and time slots, and this phone’s location and notification permissions. With automatic check-ins or school reminders enabled, dear-finn uses precise location in the background to detect arrivals and departures even when the app isn’t open. Notifications may be delayed. Rely on the caregiver’s confirmation. Without permissions, you can still confirm manually in the daycare and school handoff screen.</p>
+        <h3>Can routine and meal suggestions replace a medical assessment?</h3>
+        <p>No. dear-finn is not a medical device and is not intended to diagnose, treat, cure or prevent disease. Ask a pediatrician or another qualified healthcare professional about feeding, allergies or development.</p>
+      </div>
+      <div class="copy" lang="zh-Hant">
+        <h2>常見問題</h2>
+        <h3>月齡不對，或想繼續記錄餵奶？</h3>
+        <p>在 Android「管理 → 成員、邀請與孩子資料」或 iOS「更多 → 家庭成員與邀請」確認孩子的西曆生日。月齡按已滿的月份計算。成長建議不會替你關閉功能。家庭管理者可以在「功能管理」為個別孩子開啟餵奶或尿布紀錄。</p>
+        <h3>沒有收到接送提醒？</h3>
+        <p>確認孩子的接送功能、學校位置、日期與時段，以及這支手機的位置和通知權限。已開啟自動打卡或接送提示時，即使 App 不在前景，dear-finn 也會在背景使用精確位置來偵測進出。系統可能延遲送達通知；請以照顧者實際確認為準。未授權時，仍可在「托嬰／上學與接送」手動確認。</p>
+        <h3>作息和餐單建議可以取代醫療評估嗎？</h3>
+        <p>不可以。dear-finn 不是醫療器材，不用於診斷、治療、治癒或預防疾病。餵養、過敏或發展方面的疑問，請諮詢兒科醫師或其他合格醫療專業人員。</p>
+      </div>
     </section>
     <section id="terms">
-      <h2>使用條款與社群規範</h2>
-      <p>本服務供有權處理家庭資料的家長與照顧者使用。請妥善保管密碼與邀請碼，先取得必要的授權與同意。家庭成員可以看到共享資料；加入家庭前請確認邀請者身分。</p>
-      <h3>免費版與家庭 VIP</h3>
-      <p>免費版可記錄日常照護、安排接送、閱讀既有相片及參與文字互動。家庭 VIP 另提供進階作息分析與新照片上傳。一份訂閱同時只分享給一個指定家庭。換機請登入同一個 dear-finn 帳號；要還原購買，請使用原購買商店帳號。確認改綁家庭會讓原家庭失去這份訂閱的權益。</p>
-      <p>月訂閱每月、年訂閱每年自動續訂。價格、稅金與付款條件以確認購買時商店顯示為準，費用由 Apple 或 Google 收取。請在下次扣款前至 <a href="https://apps.apple.com/account/subscriptions">Apple 訂閱項目</a>或 <a href="https://play.google.com/store/account/subscriptions">Google Play 訂閱</a>取消，Apple 請至少提前 24 小時。取消後通常可用至本期結束。退款依原商店程序與適用法律辦理。停止訂閱不會刪帳。</p>
-      <h3>分享內容與通報</h3>
-      <p>你保留自己內容的權利，並允許我們在提供家庭共享、儲存與處理檢舉所需範圍內處理內容。不得上傳侵權、未經同意的私人資訊、裸露或性剝削、危害兒少、暴力威脅、仇恨、騷擾、詐欺或垃圾訊息。發布及互動前須同意本規範。</p>
-      <p>系統過濾部分不當文字。看到違規照片、留言或訊息時，請在該項目選擇「檢舉」，也可以封鎖作者或<a href="#contact">聯絡客服</a>。封鎖限制彼此在家庭牆的互動，不會取消家庭成員資格或阻止共用照護紀錄。作者與家庭管理者可以移除內容。檢舉交由服務人員於 24 小時內處理，視情況移除內容、限制家庭牆權限或解除處置。若有異議請透過客服申訴。遇立即危險請先聯絡當地緊急服務。</p>
-      <p>本條款不限制依法享有的消費者權利。使用 iOS 版另適用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準授權合約</a>。</p>
+      <div class="copy" lang="en">
+        <h2>Terms of use and community rules</h2>
+        <p>This service is for parents and caregivers authorized to manage family information. Keep passwords and invitation codes safe and obtain all necessary permissions and consent first. Family members can see shared information. Verify who invited you before joining a family.</p>
+        <h3>Free features and Family VIP</h3>
+        <p>You can log daily care, arrange school handoffs, view existing photos and interact by text for free. Family VIP adds advanced routine analysis and new photo uploads for one selected family at a time. On a new device, sign in with the same dear-finn account. To restore purchases, use the original store account. If you confirm a transfer to another family, the previous family loses access to this subscription’s benefits.</p>
+        <p>Monthly plans renew automatically each month and annual plans each year. Apple or Google charges you according to the price, taxes and payment terms shown at checkout. Cancel before the next charge in <a href="https://apps.apple.com/account/subscriptions">Apple subscriptions</a> (at least 24 hours in advance) or <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>. Access usually continues until the end of the paid period. Refunds follow the original store’s procedures and applicable law. Canceling does not delete your account.</p>
+        <h3>Sharing and reporting content</h3>
+        <p>You retain your rights to your content and allow us to process it as needed for family sharing, storage and handling reports. Do not post infringing material, private information without consent, nudity, sexual exploitation, content that endangers minors, violent threats, hate, harassment, fraud or spam. You must agree to these rules before posting or interacting.</p>
+        <p>We filter some inappropriate text. For a photo, comment or message that breaks the rules, select Report on the item. You can also block the author or <a href="#contact">contact support</a>. Blocking limits interactions between you on the family wall. It does not end family membership or prevent sharing care records. Authors and family admins can remove content. Staff handle reports within 24 hours and may remove content, restrict wall access or lift restrictions. Contact support to appeal. In immediate danger, contact local emergency services first.</p>
+        <p>These terms do not limit your statutory consumer rights. The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple standard license agreement</a> also applies on iOS.</p>
+      </div>
+      <div class="copy" lang="zh-Hant">
+        <h2>使用條款與社群規範</h2>
+        <p>本服務供有權處理家庭資料的家長與照顧者使用。請妥善保管密碼與邀請碼，先取得必要的授權與同意。家庭成員可以看到共享資料；加入家庭前請確認邀請者身分。</p>
+        <h3>免費版與家庭 VIP</h3>
+        <p>免費版可記錄日常照護、安排接送、閱讀既有相片及參與文字互動。家庭 VIP 另提供進階作息分析與新照片上傳。一份訂閱同時只分享給一個指定家庭。換機請登入同一個 dear-finn 帳號；要還原購買，請使用原購買商店帳號。確認改綁家庭會讓原家庭失去這份訂閱的權益。</p>
+        <p>月訂閱每月、年訂閱每年自動續訂。價格、稅金與付款條件以確認購買時商店顯示為準，費用由 Apple 或 Google 收取。請在下次扣款前至 <a href="https://apps.apple.com/account/subscriptions">Apple 訂閱項目</a>或 <a href="https://play.google.com/store/account/subscriptions">Google Play 訂閱</a>取消，Apple 請至少提前 24 小時。取消後通常可用至本期結束。退款依原商店程序與適用法律辦理。停止訂閱不會刪帳。</p>
+        <h3>分享內容與通報</h3>
+        <p>你保留自己內容的權利，並允許我們在提供家庭共享、儲存與處理檢舉所需範圍內處理內容。不得上傳侵權、未經同意的私人資訊、裸露或性剝削、危害兒少、暴力威脅、仇恨、騷擾、詐欺或垃圾訊息。發布及互動前須同意本規範。</p>
+        <p>系統過濾部分不當文字。看到違規照片、留言或訊息時，請在該項目選擇「檢舉」，也可以封鎖作者或<a href="#contact">聯絡客服</a>。封鎖限制彼此在家庭牆的互動，不會取消家庭成員資格或阻止共用照護紀錄。作者與家庭管理者可以移除內容。檢舉交由服務人員於 24 小時內處理，視情況移除內容、限制家庭牆權限或解除處置。若有異議請透過客服申訴。遇立即危險請先聯絡當地緊急服務。</p>
+        <p>本條款不限制依法享有的消費者權利。使用 iOS 版另適用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準授權合約</a>。</p>
+      </div>
     </section>
     <section id="privacy">
-      <h2>dear-finn 隱私權政策</h2>
-      <p>dear-finn 供家長及照顧者協調家庭生活。孩子是照護紀錄的對象。請只在有權提供時填寫孩子和家人的資料，並只邀請可信任的成員。</p>
-      <h3>哪些資料會離開裝置？</h3>
-      <ul>
-        <li>使用雲端帳號時，電子郵件與密碼用於登入驗證。顯示名稱、帳號識別碼、家庭成員與角色、隱私偏好用於帳號管理及控制存取。</li>
-        <li>家庭共享內容包括孩子的名字或暱稱、生日、照護紀錄（如餵奶、睡眠、尿布）、家庭事件、行程、請求與任務。生日用來計算月齡。使用家庭照片或留言功能時，選取的照片、留言和互動會提供給具權限的家庭成員。</li>
-        <li>使用雲端接送計畫時，設定的地點名稱、經緯度、半徑、時段、照顧者與接送確認或略過紀錄會送至伺服器。進出校區的提示不等於確認，不會自動把手機的移動軌跡傳給家人。</li>
-      </ul>
-      <ul>
-        <li>訂閱服務以隨機帳號代碼連結購買與家庭權益。Apple、Google 及 RevenueCat 會依服務處理商品、交易、裝置與應用程式資訊、收據及續訂狀態，用於驗證、還原及防止重複授權。我們不取得完整付款卡號，也不將家庭內容傳給訂閱服務。</li>
-        <li>為維護家庭牆安全，記錄條款同意版本、封鎖與移除操作。檢舉時，授權審查人員可查看被檢舉內容、相關帳號、理由和處理紀錄。聯絡客服時會收到來信地址及你提供的資訊。</li>
-      </ul>
-      <h3>裝置與服務提供者</h3>
-      <p>雲端版使用 Supabase 處理驗證、資料庫、同步與照片儲存，透過加密連線傳輸。一般地點打卡的地點、時段與進出紀錄存在裝置上，與家庭接送計畫分開。位置偵測使用系統定位服務；Android 開啟線上地圖時，OpenStreetMap 圖磚服務會收到所查看區域的圖磚請求及網路位址。</p>
-      <p>裝置可能保存登入狀態、待同步內容與小工具摘要。通知和小工具可能讓能看到螢幕的人讀到家庭資訊。你可以在系統設定中撤回定位或通知權限，或移除小工具。你主動匯出或分享的檔案由你與接收者保管。</p>
-      <h3>保存、更正與刪除</h3>
-      <p>帳號資料保存至刪帳；其他成員共享資料保留至家庭刪除或提前移除。移除貼文會停止顯示，原檔可能保留供復原或審查。刪除檢舉人帳號會清除其識別與理由；相關處置保存至作者帳號或家庭刪除。刪帳後不再提供已刪除的線上資料。主機備份若有殘留，僅供災難復原，依主機備份週期淘汰。依法須保留的交易紀錄及商店、付款服務各自管理的資料依適用法令與其政策辦理。</p>
-      <p>本服務不出售家庭資料，不用於廣告追蹤。服務商可能在你所在國家或地區以外處理資料；本支援頁由 GitHub Pages 代管，連線時會收到網路位址。可透過家庭管理更正生日、透過隱私設定管理偏好，或<a href="#delete">申請刪除</a>。若要查詢、取得副本、更正或移除其他個人資料，請<a href="#contact">聯絡我們</a>。</p>
+      <div class="copy" lang="en">
+        <h2>dear-finn privacy policy</h2>
+        <p>Parents and caregivers use dear-finn to coordinate family life. Care records are about children. Enter information about children and relatives only if authorized, and invite only people you trust.</p>
+        <h3>What leaves your device?</h3>
+        <ul>
+          <li>Cloud accounts use your email and password for authentication. Your display name, account ID, family membership, roles and privacy preferences help us manage accounts and control access.</li>
+          <li>Shared family information includes children’s names or nicknames, birth dates, care logs (such as feeds, sleep and diaper changes), family events, schedules, requests and tasks. We use birth dates to calculate age in months. When you use family photos or comments, authorized members receive the photos you select, comments and interactions.</li>
+          <li>Cloud handoff plans send place names, coordinates, radii, time slots, caregivers and records of confirmed or skipped handoffs to the server. School arrival and departure alerts do not confirm a handoff or automatically send your phone’s travel history to your family.</li>
+          <li>A random account code links purchases to family benefits. Apple, Google and RevenueCat process product, transaction, device and app information, receipts and renewal status as needed to verify and restore purchases and prevent duplicate grants. We do not receive full payment card numbers or send family content to subscription services.</li>
+          <li>For family wall safety, we record which version of the terms you accepted, blocks and removals. Authorized reviewers can see reported content, related accounts, reasons and actions taken. When you contact support, we receive your email address and the information you provide.</li>
+        </ul>
+        <h3>Devices and service providers</h3>
+        <p>The cloud service uses Supabase for authentication, database services, synchronization and photo storage. Data travels over encrypted connections. General check-in locations, time slots and arrival and departure records stay on your device, separate from family handoff plans. Location detection uses system location services. When you open the online map on Android, the OpenStreetMap tile service receives requests for the area in view and your IP address.</p>
+        <p>Your device may store sign-in status, changes awaiting sync and widget summaries. Anyone who can see your screen may see family information in notifications or widgets. You can revoke location or notification permissions in system settings or remove widgets. You and your recipients are responsible for files you export or share.</p>
+        <h3>Retention, correction and deletion</h3>
+        <p>We keep account data until account deletion and data shared by other members until the family is deleted or the data is removed sooner. Removed posts disappear from view, but original files may remain for recovery or review. Deleting a reporter’s account clears their identifying information and report reasons. Related moderation actions remain until the author’s account or family is deleted. Deleted online data is no longer available after account deletion. Any remaining hosting backups are for disaster recovery only and expire on the host’s backup cycle. Legally required transaction records and data managed separately by stores and payment services are subject to applicable law and those providers’ policies.</p>
+        <p>We do not sell family data or use it for ad tracking. Providers may process data outside your country or region. GitHub Pages hosts this support page and receives your IP address when you connect. You can correct birth dates in family management, manage preferences in privacy settings or <a href="#delete">request deletion</a>. To ask about, obtain a copy of, correct or remove other personal data, <a href="#contact">contact us</a>.</p>
+      </div>
+      <div class="copy" lang="zh-Hant">
+        <h2>dear-finn 隱私權政策</h2>
+        <p>dear-finn 供家長及照顧者協調家庭生活。孩子是照護紀錄的對象。請只在有權提供時填寫孩子和家人的資料，並只邀請可信任的成員。</p>
+        <h3>哪些資料會離開裝置？</h3>
+        <ul>
+          <li>使用雲端帳號時，電子郵件與密碼用於登入驗證。顯示名稱、帳號識別碼、家庭成員與角色、隱私偏好用於帳號管理及控制存取。</li>
+          <li>家庭共享內容包括孩子的名字或暱稱、生日、照護紀錄（如餵奶、睡眠、尿布）、家庭事件、行程、請求與任務。生日用來計算月齡。使用家庭照片或留言功能時，選取的照片、留言和互動會提供給具權限的家庭成員。</li>
+          <li>使用雲端接送計畫時，設定的地點名稱、經緯度、半徑、時段、照顧者與接送確認或略過紀錄會送至伺服器。進出校區的提示不等於確認，不會自動把手機的移動軌跡傳給家人。</li>
+        </ul>
+        <ul>
+          <li>訂閱服務以隨機帳號代碼連結購買與家庭權益。Apple、Google 及 RevenueCat 會依服務處理商品、交易、裝置與應用程式資訊、收據及續訂狀態，用於驗證、還原及防止重複授權。我們不取得完整付款卡號，也不將家庭內容傳給訂閱服務。</li>
+          <li>為維護家庭牆安全，記錄條款同意版本、封鎖與移除操作。檢舉時，授權審查人員可查看被檢舉內容、相關帳號、理由和處理紀錄。聯絡客服時會收到來信地址及你提供的資訊。</li>
+        </ul>
+        <h3>裝置與服務提供者</h3>
+        <p>雲端版使用 Supabase 處理驗證、資料庫、同步與照片儲存，透過加密連線傳輸。一般地點打卡的地點、時段與進出紀錄存在裝置上，與家庭接送計畫分開。位置偵測使用系統定位服務；Android 開啟線上地圖時，OpenStreetMap 圖磚服務會收到所查看區域的圖磚請求及網路位址。</p>
+        <p>裝置可能保存登入狀態、待同步內容與小工具摘要。通知和小工具可能讓能看到螢幕的人讀到家庭資訊。你可以在系統設定中撤回定位或通知權限，或移除小工具。你主動匯出或分享的檔案由你與接收者保管。</p>
+        <h3>保存、更正與刪除</h3>
+        <p>帳號資料保存至刪帳；其他成員共享資料保留至家庭刪除或提前移除。移除貼文會停止顯示，原檔可能保留供復原或審查。刪除檢舉人帳號會清除其識別與理由；相關處置保存至作者帳號或家庭刪除。刪帳後不再提供已刪除的線上資料。主機備份若有殘留，僅供災難復原，依主機備份週期淘汰。依法須保留的交易紀錄及商店、付款服務各自管理的資料依適用法令與其政策辦理。</p>
+        <p>本服務不出售家庭資料，不用於廣告追蹤。服務商可能在你所在國家或地區以外處理資料；本支援頁由 GitHub Pages 代管，連線時會收到網路位址。可透過家庭管理更正生日、透過隱私設定管理偏好，或<a href="#delete">申請刪除</a>。若要查詢、取得副本、更正或移除其他個人資料，請<a href="#contact">聯絡我們</a>。</p>
+      </div>
     </section>
     <section id="delete">
-      <h2>刪除 dear-finn 帳號與資料</h2>
-      <p>刪除帳號無法復原，也不會取消商店訂閱。請另至<a href="#terms">原購買商店取消續訂</a>。移除 App 或登出不會刪除雲端帳號。需要保留紀錄時，可先在帳號隱私頁匯出 JSON，另行保存照片原檔。</p>
-      <h3>使用 iOS App</h3>
-      <ol><li>登入要刪除的帳號，開啟「更多 → 帳號與隱私 → 刪除帳號」。</li><li>選擇「永久刪除帳號」，閱讀提示後選擇「確認永久刪除」。</li></ol>
-      <h3>使用 Android App</h3>
-      <ol><li>登入要刪除的帳號，開啟「管理 → 隱私偏好與資料匯出」。</li><li>選擇「永久刪除帳號」，閱讀提示後選擇「確認刪除」。完成後會登出。</li></ol>
-      <h3>已移除 App 或無法登入</h3>
-      <p>不需重新安裝。請用註冊信箱<a href="mailto:lutim102030@gmail.com?subject=%E5%88%AA%E9%99%A4%20dear-finn%20%E5%B8%B3%E8%99%9F">寄出刪帳申請</a>，或寄至 lutim102030@gmail.com，主旨「刪除 dear-finn 帳號」，註明要刪除帳號與相關資料。客服會先確認帳號歸屬，驗證後 30 日內辦理。請勿寄送密碼、驗證碼或孩子的照片。</p>
-      <h3>刪除範圍</h3>
-      <p>刪除成功後，登入帳號、隱私偏好、本人上傳的家庭照片、本人留言及本人建立的照護紀錄等會移除。這不等於刪除整個家庭。家庭成員建立的內容、家庭共用的孩子資料、行程及接送紀錄可能保留。別人已下載的檔案不會隨帳號刪除。</p>
+      <div class="copy" lang="en">
+        <h2>Delete your dear-finn account and data</h2>
+        <p>Deletion is permanent and does not cancel your subscription. <a href="#terms">Cancel renewal at the original store</a> separately. Uninstalling or signing out does not delete your cloud account. To keep records, export JSON from the account privacy screen first and save original photos separately.</p>
+        <h3>On iOS</h3>
+        <ol><li>Sign in to the account you want to delete. Open More → Account and privacy → Delete account.</li><li>Choose permanent account deletion, read the warning and confirm permanent deletion.</li></ol>
+        <h3>On Android</h3>
+        <ol><li>Sign in to the account you want to delete. Open Manage → Privacy &amp; data export.</li><li>Choose Permanently delete account, read the warning and select Confirm deletion. You’ll be signed out when it’s complete.</li></ol>
+        <h3>Uninstalled the app or can’t sign in?</h3>
+        <p>No need to reinstall. From your registered email address, <a href="mailto:lutim102030@gmail.com?subject=Delete%20my%20dear-finn%20account">send a deletion request</a> or email lutim102030@gmail.com with the subject “Delete my dear-finn account”. Ask us to delete your account and related data. Support will verify ownership first and process the request within 30 days of verification. Never send passwords, verification codes or photos of children.</p>
+        <h3>What gets deleted?</h3>
+        <p>Deletion removes your login account, privacy preferences, family photos you uploaded, your comments and care records you created. It does not delete the whole family. Other members’ content, shared child profiles, schedules and handoff records may remain. Files others have already downloaded are not deleted.</p>
+      </div>
+      <div class="copy" lang="zh-Hant">
+        <h2>刪除 dear-finn 帳號與資料</h2>
+        <p>刪除帳號無法復原，也不會取消商店訂閱。請另至<a href="#terms">原購買商店取消續訂</a>。移除 App 或登出不會刪除雲端帳號。需要保留紀錄時，可先在帳號隱私頁匯出 JSON，另行保存照片原檔。</p>
+        <h3>使用 iOS App</h3>
+        <ol><li>登入要刪除的帳號，開啟「更多 → 帳號與隱私 → 刪除帳號」。</li><li>選擇「永久刪除帳號」，閱讀提示後選擇「確認永久刪除」。</li></ol>
+        <h3>使用 Android App</h3>
+        <ol><li>登入要刪除的帳號，開啟「管理 → 隱私偏好與資料匯出」。</li><li>選擇「永久刪除帳號」，閱讀提示後選擇「確認刪除」。完成後會登出。</li></ol>
+        <h3>已移除 App 或無法登入</h3>
+        <p>不需重新安裝。請用註冊信箱<a href="mailto:lutim102030@gmail.com?subject=%E5%88%AA%E9%99%A4%20dear-finn%20%E5%B8%B3%E8%99%9F">寄出刪帳申請</a>，或寄至 lutim102030@gmail.com，主旨「刪除 dear-finn 帳號」，註明要刪除帳號與相關資料。客服會先確認帳號歸屬，驗證後 30 日內辦理。請勿寄送密碼、驗證碼或孩子的照片。</p>
+        <h3>刪除範圍</h3>
+        <p>刪除成功後，登入帳號、隱私偏好、本人上傳的家庭照片、本人留言及本人建立的照護紀錄等會移除。這不等於刪除整個家庭。家庭成員建立的內容、家庭共用的孩子資料、行程及接送紀錄可能保留。別人已下載的檔案不會隨帳號刪除。</p>
+      </div>
     </section>
     <section id="contact">
-      <h2>聯絡我們</h2>
-      <p>dear-finn 客服與隱私窗口：<a href="mailto:lutim102030@gmail.com">lutim102030@gmail.com</a></p>
-      <p>dear-finn 受理使用問題、隱私請求及不當內容通報。回報操作問題時，請提供裝置型號、系統與 App 版本和操作步驟。請遮住截圖上的姓名、邀請碼和地點。</p>
+      <div class="copy" lang="en">
+        <h2>Contact us</h2>
+        <p>dear-finn support and privacy: <a href="mailto:lutim102030@gmail.com">lutim102030@gmail.com</a></p>
+        <p>Contact us for help, privacy requests or reports of inappropriate content. For technical issues, include your device model, operating system and app versions, and steps to reproduce the problem. Hide names, invitation codes and locations in screenshots.</p>
+      </div>
+      <div class="copy" lang="zh-Hant">
+        <h2>聯絡我們</h2>
+        <p>dear-finn 客服與隱私窗口：<a href="mailto:lutim102030@gmail.com">lutim102030@gmail.com</a></p>
+        <p>dear-finn 受理使用問題、隱私請求及不當內容通報。回報操作問題時，請提供裝置型號、系統與 App 版本和操作步驟。請遮住截圖上的姓名、邀請碼和地點。</p>
+      </div>
     </section>
   </main>
 </body>
